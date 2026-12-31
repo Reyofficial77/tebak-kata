@@ -2,6 +2,7 @@
 // Logika game tanpa state di memori: sesi disimpan di token terenkripsi yang dipegang browser.
 const {randomUUID,createHash,createCipheriv,createDecipheriv,randomBytes}=require('crypto');
 const {generate,cells,score,norm}=require('../public/engine'),{loadBank,refill}=require('./generate');
+const capitals=require('./capitals');
 const GUARD=9e4,SILENT=2e4;
 const KEY=createHash('sha256').update(process.env.SESSION_SECRET||process.env.ANTHROPIC_API_KEY||JSON.stringify(loadBank().slice(0,20))).digest();
 const seal=s=>{const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',KEY,iv),d=Buffer.concat([c.update(JSON.stringify(s)),c.final()]);return Buffer.concat([iv,c.getAuthTag(),d]).toString('base64url')};
@@ -16,15 +17,17 @@ function get(token){const s=open(token);if(Date.now()-s.born>36e5*3)fail(410);
   return s}
 function board(s,letters={}){return s.words.map(w=>({answer:w.answer,mine:cells(w).map(k=>norm(letters[k]||'').slice(0,1)||'_').join('')}))}
 const api={
-  session({diff,dur,seen}){
+  session({diff,dur,seen,lang='id'}){
+    if(!['id','en','ms'].includes(lang))fail(400);
     if(!['easy','medium','hard'].includes(diff)||![5,10,15].includes(dur))fail(400);
-    const all=loadBank().filter(f=>f.difficulty===diff),used=new Set(Array.isArray(seen)?seen:[]);
+    const all=(lang==='id'?loadBank():[]).concat(capitals(lang)).filter(f=>f.difficulty===diff),old=Array.isArray(seen)?seen:[],used=new Set(old);
     let pool=all.filter(f=>!used.has(f.id));
-    if(pool.length<30&&process.env.ANTHROPIC_API_KEY&&!process.env.VERCEL&&!filling){filling=true;refill(diff,20).catch(e=>console.error(e.message)).finally(()=>filling=false)}
-    if(pool.length<12)pool=all;
+    if(pool.length<30&&lang==='id'&&process.env.ANTHROPIC_API_KEY&&!process.env.VERCEL&&!filling){filling=true;refill(diff,20).catch(e=>console.error(e.message)).finally(()=>filling=false)}
+    // Stok baru menipis: tambah dari yang paling lama tidak muncul (seen berurutan terbaru dulu).
+    if(pool.length<24)pool=pool.concat(all.filter(f=>used.has(f.id)).sort((x,y)=>old.indexOf(y.id)-old.indexOf(x.id)).slice(0,24-pool.length));
     const words=generate(pool,Math.random()*2**31|0),id=randomUUID(),total=dur*6e4;
     const s={words,ids:words.map(w=>all.find(f=>norm(f.answer)===w.answer).id),total,left:total,run:Date.now(),seen:Date.now(),born:Date.now(),hints:0};
-    return{id,token:seal(s),left:total,words:words.map(w=>({...w,answer:'?'.repeat(w.answer.length)}))}},
+    return{id,ids:s.ids,token:seal(s),left:total,words:words.map(w=>({...w,answer:'?'.repeat(w.answer.length)}))}},
   act({token,a}){const s=get(token);s.seen=Date.now();
     if(a==='pause'||a==='away'){stop(s);if(a==='away')s.away??=Date.now()}
     if(a==='resume'){s.away=null;s.run??=Date.now()}

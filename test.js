@@ -11,3 +11,5 @@ test('sesi lewat fungsi Vercel tanpa memori server',async()=>{
   const d=await hit('submit',{token:h.token,letters:{}});assert.equal(d.r.hints,1);
   assert.equal((await hit('submit',{token:'rusak',letters:{}})).status,410);
 });
+test('tiga bahasa bisa membuat soal',()=>{const api=require('./server/game');
+  for(const lang of['id','en','ms'])for(const diff of['easy','medium','hard'])for(let i=0;i<10;i++)assert(api.session({diff,dur:5,lang}).ids.length>=4,lang+diff)});

@@ -460,5 +460,1556 @@
    "url": "https://id.wikipedia.org/w/index.php?search=altitudo"
   },
   "language": "id"
+ },
+ {
+  "id": "easy_15",
+  "answer": "KUCING",
+  "clue": "Hewan peliharaan yang mengeong",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kucing"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_16",
+  "answer": "KAMBING",
+  "clue": "Hewan ternak yang mengembik",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kambing"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_17",
+  "answer": "KELINCI",
+  "clue": "Hewan bertelinga panjang yang suka melompat",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kelinci"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_18",
+  "answer": "BEBEK",
+  "clue": "Unggas yang pandai berenang dan berbunyi kwek",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=bebek"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_19",
+  "answer": "SEMUT",
+  "clue": "Serangga kecil yang berbaris mencari gula",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=semut"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_20",
+  "answer": "LEBAH",
+  "clue": "Serangga penghasil madu",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=lebah"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_21",
+  "answer": "KATAK",
+  "clue": "Hewan yang waktu kecil bernama berudu",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=katak"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_22",
+  "answer": "BUAYA",
+  "clue": "Reptil bermoncong panjang di sungai",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=buaya"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_23",
+  "answer": "PAUS",
+  "clue": "Mamalia terbesar di laut",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=paus"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_24",
+  "answer": "ZEBRA",
+  "clue": "Mirip kuda dengan belang hitam putih",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=zebra"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_25",
+  "answer": "MONYET",
+  "clue": "Hewan pemanjat yang gemar pisang",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=monyet"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_26",
+  "answer": "AYAM",
+  "clue": "Unggas yang berkokok di pagi hari",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=ayam"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_27",
+  "answer": "APEL",
+  "clue": "Buah bulat berwarna merah atau hijau",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=apel"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_28",
+  "answer": "JERUK",
+  "clue": "Buah kaya vitamin C berkulit oranye",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=jeruk"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_29",
+  "answer": "NANAS",
+  "clue": "Buah bermahkota dan berkulit seperti sisik",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=nanas"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_30",
+  "answer": "PEPAYA",
+  "clue": "Buah jingga berbiji hitam kecil",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pepaya"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_31",
+  "answer": "RAMBUTAN",
+  "clue": "Buah merah berbulu",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=rambutan"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_32",
+  "answer": "SALAK",
+  "clue": "Buah berkulit seperti sisik ular",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=salak"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_33",
+  "answer": "WORTEL",
+  "clue": "Sayur jingga kesukaan kelinci",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=wortel"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_34",
+  "answer": "BAYAM",
+  "clue": "Sayur daun hijau kesukaan Popeye",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=bayam"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_35",
+  "answer": "JAGUNG",
+  "clue": "Bahan utama berondong",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=jagung"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_36",
+  "answer": "GURU",
+  "clue": "Orang yang mengajar di sekolah",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=guru"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_37",
+  "answer": "PILOT",
+  "clue": "Orang yang menerbangkan pesawat",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pilot"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_38",
+  "answer": "POLISI",
+  "clue": "Petugas yang mengatur lalu lintas dan menjaga keamanan",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=polisi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_39",
+  "answer": "KOKI",
+  "clue": "Orang yang memasak di restoran",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=koki"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_40",
+  "answer": "PENJAHIT",
+  "clue": "Orang yang membuat baju",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=penjahit"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_41",
+  "answer": "SOPIR",
+  "clue": "Orang yang mengemudikan mobil",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sopir"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_42",
+  "answer": "MEDAN",
+  "clue": "Ibu kota Sumatera Utara",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=medan"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_43",
+  "answer": "SURABAYA",
+  "clue": "Kota Pahlawan",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=surabaya"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_44",
+  "answer": "DENPASAR",
+  "clue": "Ibu kota Bali",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=denpasar"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_45",
+  "answer": "MAKASSAR",
+  "clue": "Ibu kota Sulawesi Selatan",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=makassar"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_46",
+  "answer": "PADANG",
+  "clue": "Kota asal masakan rendang yang terkenal",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=padang"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_47",
+  "answer": "SEPEDA",
+  "clue": "Kendaraan roda dua yang dikayuh",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sepeda"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_48",
+  "answer": "KERETA",
+  "clue": "Kendaraan yang berjalan di atas rel",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kereta"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_49",
+  "answer": "PERAHU",
+  "clue": "Kendaraan kecil di air yang didayung",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=perahu"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_50",
+  "answer": "LEMARI",
+  "clue": "Tempat menyimpan pakaian",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=lemari"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_51",
+  "answer": "BANTAL",
+  "clue": "Alas kepala saat tidur",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=bantal"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_52",
+  "answer": "SENDOK",
+  "clue": "Alat makan untuk menyuap kuah",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sendok"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_53",
+  "answer": "CERMIN",
+  "clue": "Benda yang memantulkan wajah kita",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=cermin"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_54",
+  "answer": "GUNTING",
+  "clue": "Alat untuk memotong kertas",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=gunting"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_55",
+  "answer": "PENSIL",
+  "clue": "Alat tulis yang perlu diraut",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pensil"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_56",
+  "answer": "SEPATU",
+  "clue": "Alas kaki yang menutup seluruh kaki",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sepatu"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_57",
+  "answer": "MATAHARI",
+  "clue": "Terbit di timur setiap pagi",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=matahari"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_58",
+  "answer": "BULAN",
+  "clue": "Bersinar di langit malam dan berubah bentuk",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=bulan"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_59",
+  "answer": "PELANGI",
+  "clue": "Lengkungan warna-warni setelah hujan",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pelangi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "easy_60",
+  "answer": "HUJAN",
+  "clue": "Air yang turun dari awan",
+  "difficulty": "easy",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=hujan"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_15",
+  "answer": "HATTA",
+  "clue": "Wakil presiden pertama Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=hatta"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_16",
+  "answer": "SOEHARTO",
+  "clue": "Presiden kedua Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=soeharto"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_17",
+  "answer": "MEGAWATI",
+  "clue": "Presiden perempuan pertama Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=megawati"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_18",
+  "answer": "SUDIRMAN",
+  "clue": "Panglima besar TNI pertama",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sudirman"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_19",
+  "answer": "PATTIMURA",
+  "clue": "Pahlawan perlawanan dari Maluku",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pattimura"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_20",
+  "answer": "HASANUDDIN",
+  "clue": "Sultan Gowa berjuluk Ayam Jantan dari Timur",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=hasanuddin"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_21",
+  "answer": "EINSTEIN",
+  "clue": "Fisikawan pencetus teori relativitas",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=einstein"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_22",
+  "answer": "EDISON",
+  "clue": "Penemu Amerika yang terkenal dengan bola lampu",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=edison"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_23",
+  "answer": "NEWTON",
+  "clue": "Ilmuwan yang merumuskan hukum gravitasi",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=newton"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_24",
+  "answer": "LONDON",
+  "clue": "Ibu kota Inggris",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=london"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_25",
+  "answer": "PARIS",
+  "clue": "Ibu kota Prancis",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=paris"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_26",
+  "answer": "BERLIN",
+  "clue": "Ibu kota Jerman",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=berlin"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_27",
+  "answer": "ROMA",
+  "clue": "Ibu kota Italia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=roma"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_28",
+  "answer": "MADRID",
+  "clue": "Ibu kota Spanyol",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=madrid"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_29",
+  "answer": "MOSKWA",
+  "clue": "Ibu kota Rusia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=moskwa"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_30",
+  "answer": "BEIJING",
+  "clue": "Ibu kota Tiongkok",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=beijing"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_31",
+  "answer": "SEOUL",
+  "clue": "Ibu kota Korea Selatan",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=seoul"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_32",
+  "answer": "HANOI",
+  "clue": "Ibu kota Vietnam",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=hanoi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_33",
+  "answer": "ANKARA",
+  "clue": "Ibu kota Turki",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=ankara"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_34",
+  "answer": "LIMA",
+  "clue": "Ibu kota Peru",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=lima"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_35",
+  "answer": "OSLO",
+  "clue": "Ibu kota Norwegia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=oslo"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_36",
+  "answer": "ATHENA",
+  "clue": "Ibu kota Yunani",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=athena"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_37",
+  "answer": "JEPANG",
+  "clue": "Negara asal bunga sakura sebagai simbol",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=jepang"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_38",
+  "answer": "MESIR",
+  "clue": "Negara tempat piramida Giza",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=mesir"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_39",
+  "answer": "INDIA",
+  "clue": "Negara tempat Taj Mahal",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=india"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_40",
+  "answer": "MEKSIKO",
+  "clue": "Negara di selatan Amerika Serikat",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=meksiko"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_41",
+  "answer": "KANADA",
+  "clue": "Negara berbendera daun mapel",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kanada"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_42",
+  "answer": "SWISS",
+  "clue": "Negara Eropa terkenal dengan jam dan cokelat",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=swiss"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_43",
+  "answer": "KENYA",
+  "clue": "Negara Afrika beribu kota Nairobi",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kenya"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_44",
+  "answer": "SAHARA",
+  "clue": "Gurun panas terluas di Afrika",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sahara"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_45",
+  "answer": "HIMALAYA",
+  "clue": "Pegunungan tempat Gunung Everest",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=himalaya"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_46",
+  "answer": "AMAZON",
+  "clue": "Sungai besar yang melintasi hutan Brasil",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=amazon"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_47",
+  "answer": "NIL",
+  "clue": "Sungai panjang yang mengalir di Mesir",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=nil"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_48",
+  "answer": "PASIFIK",
+  "clue": "Samudra terluas di dunia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pasifik"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_49",
+  "answer": "KAPUAS",
+  "clue": "Sungai terpanjang di Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kapuas"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_50",
+  "answer": "SEMERU",
+  "clue": "Gunung tertinggi di Pulau Jawa",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=semeru"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_51",
+  "answer": "KERINCI",
+  "clue": "Gunung api tertinggi di Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kerinci"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_52",
+  "answer": "KRAKATAU",
+  "clue": "Gunung di Selat Sunda yang meletus dahsyat tahun 1883",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=krakatau"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_53",
+  "answer": "BROMO",
+  "clue": "Gunung di Jawa Timur dengan upacara Kasada",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=bromo"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_54",
+  "answer": "SUMATERA",
+  "clue": "Pulau tempat Danau Toba",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sumatera"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_55",
+  "answer": "PAPUA",
+  "clue": "Pulau tempat Puncak Jaya",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=papua"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_56",
+  "answer": "LOMBOK",
+  "clue": "Pulau tempat Gunung Rinjani",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=lombok"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_57",
+  "answer": "FLORES",
+  "clue": "Pulau tempat Danau Kelimutu",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=flores"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_58",
+  "answer": "MADURA",
+  "clue": "Pulau yang terkenal dengan karapan sapi",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=madura"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_59",
+  "answer": "PANCASILA",
+  "clue": "Dasar negara Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pancasila"
+  },
+  "language": "id"
+ },
+ {
+  "id": "medium_60",
+  "answer": "GARUDA",
+  "clue": "Burung lambang negara Indonesia",
+  "difficulty": "medium",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=garuda"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_15",
+  "answer": "EVAPORASI",
+  "clue": "Proses penguapan air dalam siklus hidrologi",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=evaporasi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_16",
+  "answer": "KONDENSASI",
+  "clue": "Perubahan uap air menjadi cair",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kondensasi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_17",
+  "answer": "SUBLIMASI",
+  "clue": "Perubahan zat padat langsung menjadi gas",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=sublimasi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_18",
+  "answer": "DIFUSI",
+  "clue": "Perpindahan zat dari konsentrasi tinggi ke rendah",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=difusi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_19",
+  "answer": "MITOSIS",
+  "clue": "Pembelahan sel yang menghasilkan dua sel identik",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=mitosis"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_20",
+  "answer": "MEIOSIS",
+  "clue": "Pembelahan sel pembentuk gamet",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=meiosis"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_21",
+  "answer": "RIBOSOM",
+  "clue": "Organel tempat sintesis protein",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=ribosom"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_22",
+  "answer": "KLOROFIL",
+  "clue": "Pigmen hijau penangkap cahaya",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=klorofil"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_23",
+  "answer": "ENZIM",
+  "clue": "Protein yang mempercepat reaksi dalam tubuh",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=enzim"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_24",
+  "answer": "HORMON",
+  "clue": "Zat pengatur yang dihasilkan kelenjar",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=hormon"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_25",
+  "answer": "NEURON",
+  "clue": "Sel penghantar impuls saraf",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=neuron"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_26",
+  "answer": "TROMBOSIT",
+  "clue": "Keping darah yang membantu pembekuan",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=trombosit"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_27",
+  "answer": "LEUKOSIT",
+  "clue": "Sel darah putih",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=leukosit"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_28",
+  "answer": "ERITROSIT",
+  "clue": "Sel darah merah",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=eritrosit"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_29",
+  "answer": "PROTON",
+  "clue": "Partikel inti atom bermuatan positif",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=proton"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_30",
+  "answer": "NEUTRON",
+  "clue": "Partikel inti atom tanpa muatan",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=neutron"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_31",
+  "answer": "ELEKTRON",
+  "clue": "Partikel bermuatan negatif yang mengelilingi inti",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=elektron"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_32",
+  "answer": "KATALIS",
+  "clue": "Zat pemercepat reaksi yang tidak habis terpakai",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=katalis"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_33",
+  "answer": "FOTON",
+  "clue": "Partikel pembawa energi cahaya",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=foton"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_34",
+  "answer": "INERSIA",
+  "clue": "Kecenderungan benda mempertahankan keadaan geraknya",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=inersia"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_35",
+  "answer": "FREKUENSI",
+  "clue": "Jumlah getaran per detik",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=frekuensi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_36",
+  "answer": "AMPLITUDO",
+  "clue": "Simpangan terjauh suatu getaran",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=amplitudo"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_37",
+  "answer": "SUPERNOVA",
+  "clue": "Ledakan dahsyat di akhir hidup bintang",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=supernova"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_38",
+  "answer": "GALAKSI",
+  "clue": "Kumpulan besar bintang, gas, dan debu",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=galaksi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_39",
+  "answer": "ASTEROID",
+  "clue": "Benda batuan kecil, banyak di antara Mars dan Jupiter",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=asteroid"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_40",
+  "answer": "ORBIT",
+  "clue": "Lintasan benda langit mengelilingi benda lain",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=orbit"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_41",
+  "answer": "MERIDIAN",
+  "clue": "Garis khayal yang menghubungkan kedua kutub",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=meridian"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_42",
+  "answer": "STRATOSFER",
+  "clue": "Lapisan atmosfer tempat ozon terkonsentrasi",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=stratosfer"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_43",
+  "answer": "TROPOSFER",
+  "clue": "Lapisan atmosfer terendah tempat cuaca terjadi",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=troposfer"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_44",
+  "answer": "LITOSFER",
+  "clue": "Lapisan batuan terluar Bumi",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=litosfer"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_45",
+  "answer": "EPISENTRUM",
+  "clue": "Titik di permukaan tepat di atas pusat gempa",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=episentrum"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_46",
+  "answer": "MAGMA",
+  "clue": "Batuan cair di bawah permukaan Bumi",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=magma"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_47",
+  "answer": "STALAKTIT",
+  "clue": "Batuan runcing yang menggantung di langit-langit gua",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=stalaktit"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_48",
+  "answer": "EROSI",
+  "clue": "Pengikisan tanah oleh air atau angin",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=erosi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_49",
+  "answer": "FOSIL",
+  "clue": "Sisa makhluk purba yang membatu",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=fosil"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_50",
+  "answer": "KUTAI",
+  "clue": "Kerajaan Hindu tertua di Kalimantan Timur",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=kutai"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_51",
+  "answer": "SINGASARI",
+  "clue": "Kerajaan yang didirikan Ken Arok",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=singasari"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_52",
+  "answer": "DEMAK",
+  "clue": "Kesultanan Islam pertama di Jawa",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=demak"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_53",
+  "answer": "PRASASTI",
+  "clue": "Peninggalan bertulis pada batu atau logam",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=prasasti"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_54",
+  "answer": "RENAISANS",
+  "clue": "Masa kebangkitan seni dan ilmu di Eropa",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=renaisans"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_55",
+  "answer": "HIEROGLIF",
+  "clue": "Aksara gambar Mesir Kuno",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=hieroglif"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_56",
+  "answer": "GAMELAN",
+  "clue": "Ansambel musik tradisional Jawa dan Bali",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=gamelan"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_57",
+  "answer": "BATIK",
+  "clue": "Kain bermotif yang dibuat dengan malam",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=batik"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_58",
+  "answer": "WAYANG",
+  "clue": "Seni pertunjukan bayangan dengan dalang",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=wayang"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_59",
+  "answer": "PINISI",
+  "clue": "Kapal layar tradisional Bugis",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=pinisi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_60",
+  "answer": "SUBAK",
+  "clue": "Sistem irigasi tradisional Bali",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=subak"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_61",
+  "answer": "DEMOKRASI",
+  "clue": "Pemerintahan oleh rakyat",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=demokrasi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_62",
+  "answer": "INFLASI",
+  "clue": "Kenaikan harga umum secara terus-menerus",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=inflasi"
+  },
+  "language": "id"
+ },
+ {
+  "id": "hard_63",
+  "answer": "METAFORA",
+  "clue": "Majas perbandingan tanpa kata seperti",
+  "difficulty": "hard",
+  "source": {
+   "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
+   "url": "https://id.wikipedia.org/w/index.php?search=metafora"
+  },
+  "language": "id"
  }
 ]
