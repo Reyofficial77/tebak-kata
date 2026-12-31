@@ -9,6 +9,10 @@ Butuh Node.js 18+.
 
 Tanpa API key, game tetap jalan memakai soal di `server/bank.json`.
 
-Deploy ke hosting yang menjalankan Node terus-menerus (bukan hosting statis). Sesi disimpan di memori, jadi hilang saat server restart, dan hanya cocok untuk satu instance.
+## Deploy ke Vercel
 
-Verifikasi bersifat otomatis; tinjau manual sebelum dipakai untuk hal penting.
+Root Directory = folder yang berisi `package.json`. Tambahkan environment variable `SESSION_SECRET` (teks acak panjang), lalu deploy ulang.
+
+Sesi disimpan di token terenkripsi di browser, jadi tidak perlu database. Penambahan soal otomatis tidak berjalan di Vercel; jalankan `npm run soal` di komputer lalu deploy ulang.
+
+Verifikasi soal bersifat otomatis; tinjau manual sebelum dipakai untuk hal penting.

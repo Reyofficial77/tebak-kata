@@ -64,14 +64,18 @@ const INFO={easy:'Kata sehari-hari dengan petunjuk yang gampang ditebak. Cocok u
 function levels(){page('difficulty-selection',`${back}<h2>Pilih kesulitan</h2>`+Object.entries(LV).map(([k,v])=>btn('l:'+k,`<b>${v[0]}</b><span>${INFO[k]}</span><small>Tema: ${v[1]}</small>`,'card '+k,'nav')).join(''),{menu,l:k=>{diff=k;dur=5;durations()}})}
 function durations(){page('duration-selection',`${back}<h2>Durasi</h2>`+[5,10,15].map(m=>btn('d:'+m,(m===dur?'✓ ':'')+m+' menit',m===dur?'p':'')).join('')+btn('go','Mulai','big p'),{menu,d:m=>{dur=+m;durations()},go:start})}
 async function api(p,body){const r=await fetch('/api/'+p,{method:'POST',body:JSON.stringify(body),keepalive:true,signal:AbortSignal.timeout(7000)});if(!r.ok)throw{status:r.status};return r.json()}
+// Permintaan sesi dikirim berurutan supaya token terbaru tidak tertimpa yang lama.
+let queue=Promise.resolve();
+function call(p,g,body={}){const run=async()=>{const r=await api(p,{...body,token:g.tk});if(r.token){g.tk=r.token;if(S===g)save('active-session',g)}return r};
+  const next=queue.then(run,run);queue=next.catch(()=>{});return next}
 const gone=e=>e.status===404||e.status===410;
 let starting=false;
 async function start(){
   if(starting)return;starting=true;
   try{const res=await api('session',{diff,dur,seen:load('seen',[])}),words=res.words;
     const st=load('stats',{started:0,done:0,cancelled:0,best:0});st.started++;save('stats',st);
-    S={id:res.id,diff,total:dur*6e4,end:Date.now()+res.left,words,letters:{},hints:0,d:words[0].d,cur:cells(words[0])[0]};game()
-  }catch{uiAlert('Server tidak terjangkau','Cek koneksi internet, lalu tekan Mulai lagi.')}finally{starting=false}}
+    S={id:res.id,tk:res.token,diff,total:dur*6e4,end:Date.now()+res.left,words,letters:{},hints:0,d:words[0].d,cur:cells(words[0])[0]};game()
+  }catch(e){e.status?uiAlert('Server bermasalah',`Server membalas kode ${e.status}. Coba lagi sebentar.`):uiAlert('Server tidak terjangkau','Cek koneksi internet, lalu tekan Mulai lagi.')}finally{starting=false}}
 const sol=()=>Object.fromEntries(S.words.flatMap(w=>cells(w).map((k,i)=>[k,w.answer[i]])));
 const word=()=>S.words.find(w=>w.d===S.d&&cells(w).includes(S.cur))||S.words.find(w=>cells(w).includes(S.cur));
 function game(){
@@ -108,21 +112,21 @@ function mark(){const w=word(),c=cells(w);document.querySelectorAll('.c').forEac
 let hinting=false;
 async function hint(){const w=word(),g=S;if(cells(w).every(k=>S.letters[k]))return toast('Kata sudah penuh. Kosongkan satu huruf dulu.','error');
   if(hinting)return;hinting=true;
-  try{const h=await api('hint',{id:g.id,i:g.words.indexOf(w),letters:g.letters});
+  try{const h=await call('hint',g,{i:g.words.indexOf(w),letters:g.letters});
     if(h.key&&S===g&&state==='playing'){S.hints++;playSfx('hint');S.letters[h.key]=h.ch;$(`[data-k="${h.key}"] input`).value=h.ch;mark();toast('Satu huruf dibuka (-2 poin)')}
   }catch{toast('Hint gagal, cek koneksi','error')}finally{hinting=false}}
 function tick(){if(state!=='playing')return;const left=S.end-Date.now();if(left<=0)return finish(true);const s=Math.ceil(left/1e3);$('#t').textContent=`⏱ ${String(s/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
 function freeze(){if(state==='playing')S.left=S.end-Date.now()}
 function pause(guard){if(!S||(state!=='playing'&&!(guard&&state==='paused-manual')))return;
-  freeze();if(guard)S.at??=Date.now();api('act',{id:S.id,a:guard?'away':'pause'}).catch(()=>{});state=guard?'paused-protected':'paused-manual';save('active-session',S);playSfx('pause');
+  freeze();if(guard)S.at??=Date.now();call('act',S,{a:guard?'away':'pause'}).catch(()=>{});state=guard?'paused-protected':'paused-manual';save('active-session',S);playSfx('pause');
   modal('Permainan dijeda','Waktu berhenti dulu.',[['▶ Lanjutkan',resume],['✕ Keluar',confirmQuit]],{icon:'❚❚'});countdown()}
-function quit(){if(state!=='playing')return;freeze();state='paused-manual';api('act',{id:S.id,a:'pause'}).catch(()=>{});save('active-session',S);confirmQuit()}
+function quit(){if(state!=='playing')return;freeze();state='paused-manual';call('act',S,{a:'pause'}).catch(()=>{});save('active-session',S);confirmQuit()}
 function confirmQuit(){modal('Keluar dari game?','Progres ronde ini akan hilang.',[['Lanjut main',resume],['Ya, keluar',()=>{record({id:S.id,status:'cancelled',diff:S.diff,date:Date.now()});end();shut();paint(()=>{menu();toast('Kamu keluar dari permainan')})}]],{icon:'✕'})}
 function countdown(){if(state!=='paused-protected'||!dlg)return;const s=Math.ceil((S.at+9e4-Date.now())/1e3);if(s<=0)return cancel();const c=dlg.querySelector('#cd');if(c)c.textContent=`Lanjutkan dalam ${s} detik atau sesi dibatalkan.`}
 let resuming=false;
 async function resume(){if(resuming||!S)return;if(state==='paused-protected'&&Date.now()-S.at>9e4)return cancel();
   resuming=true;const g=S;
-  try{const{left}=await api('act',{id:g.id,a:'resume'});if(S!==g)return;S.end=Date.now()+left;delete S.at;delete S.left;state='playing';shut();playSfx('resume');mark()}
+  try{const{left}=await call('act',g,{a:'resume'});if(S!==g)return;S.end=Date.now()+left;delete S.at;delete S.left;state='playing';shut();playSfx('resume');mark()}
   catch(e){if(S!==g)return;gone(e)?cancel():toast('Masih offline','error')}finally{resuming=false}}
 function record(r){const h=load('history',[]);if(h.some(x=>x.id===r.id))return;save('history',[r,...h].slice(0,100));const st=load('stats',{started:1,done:0,cancelled:0,best:0});
   if(r.status==='cancelled')st.cancelled++;else{st.done++;st.best=Math.max(st.best,r.final);st.sum=(st.sum||0)+r.final}save('stats',st)}
@@ -130,7 +134,7 @@ function end(){try{localStorage.removeItem(K('active-session'))}catch{}S=null}
 function cancel(){record({id:S.id,status:'cancelled',diff:S.diff,date:Date.now()});end();page('cancelled',`<h2>Sesi dibatalkan</h2><p>Jeda melewati 90 detik.</p>${back}`,{menu});uiAlert('Sesi dibatalkan','Jeda melewati 90 detik. Mulai ronde baru, ya!',null,'⏱')}
 const stars=n=>n>=90?3:n>=70?2:n>=40?1:0;
 async function finish(){if(state!=='playing')return;state='submitting';const g=S;let res;
-  try{res=await api('submit',{id:g.id,letters:g.letters})}
+  try{res=await call('submit',g,{letters:g.letters})}
   catch(e){if(gone(e))return cancel();return uiAlert('Jawaban belum terkirim','Cek koneksi, lalu tekan Oke untuk mencoba lagi.',()=>{state='playing';finish()})}
   const{ok,r,used,timeout}=res,rows=res.rows.map(x=>({w:x,mine:x.mine})),again=g.diff;
   state='result';save('seen',[...res.ids,...load('seen',[])].slice(0,200));
@@ -166,8 +170,8 @@ function apply(){Snd.update(set);document.documentElement.dataset.theme=set.them
 function credits(){page('credits',`${back}<h2>Tebak Kata</h2><p>© ${new Date().getFullYear()} Tebak Kata Studio. Lisensi MIT (lihat <a href="LICENSE">LICENSE</a>). Tampilan dan suara dibuat dengan kode.</p>`,{menu})}
 setInterval(()=>{tick();countdown()},250);
 addEventListener('visibilitychange',()=>document.hidden&&pause(true));addEventListener('offline',()=>pause(true));addEventListener('pagehide',()=>pause(true));document.addEventListener('freeze',()=>pause(true));
-let pinging=false;setInterval(async()=>{if(state!=='playing'||pinging)return;pinging=true;try{await api('act',{id:S.id,a:'ping'})}catch(e){gone(e)?cancel():pause(true)}finally{pinging=false}},5000);
+let pinging=false;setInterval(async()=>{if(state!=='playing'||pinging)return;pinging=true;try{await call('act',S,{a:'ping'})}catch(e){gone(e)?cancel():pause(true)}finally{pinging=false}},5000);
 apply();
 const old=load('active-session',null);
-if(old?.words&&old.id){S=old;const guard=S.left==null||!!S.at;if(S.left==null){S.at=Date.now();S.left=Math.max(0,S.end-S.at)}
+if(old?.words&&old.tk){S=old;const guard=S.left==null||!!S.at;if(S.left==null){S.at=Date.now();S.left=Math.max(0,S.end-S.at)}
   if(S.at&&Date.now()-S.at>9e4){menu();cancel()}else{const left=S.left;S.end=Date.now()+Math.max(1000,left);game();pause(guard)}}else menu();
