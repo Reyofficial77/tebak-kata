@@ -23,7 +23,6 @@ progress{width:100%;height:18px;accent-color:var(--pk)}
 @keyframes pop{50%{transform:scale(1.12)}}
 ul{padding:0;list-style:none}li{border:3px solid var(--ink);border-radius:12px;padding:6px 12px;margin:6px 0}
 li.ok,li.no{color:#1d1233;animation:up .3s both}li.ok{background:var(--lm)}li.no{background:#ffc2dc}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
 body{display:flex;flex-direction:column;min-height:100dvh}main{margin:auto;text-align:center}.big{text-align:center}
 .card{display:block;width:100%;margin:12px 0;padding:16px;border-radius:22px}.card b{display:block;font:400 28px "Lilita One",sans-serif}.card span{display:block;margin:6px 0}.card small{font-weight:500}
 body.play{height:100dvh;padding:0}.play main{display:flex;flex-direction:column;width:100%;max-width:1100px;height:100dvh;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));border:0;border-radius:0;animation:none;overflow-y:auto}
@@ -86,7 +85,6 @@ button:active{transform:translateY(3px) scale(.96);filter:brightness(.96)}
 .toast.toast-replay{animation:toast-bump .24s ease both}
 @keyframes toast-in{from{opacity:0;transform:translateY(-24px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes toast-bump{0%{transform:scale(1)}45%{transform:scale(1.035)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){main.page-enter{animation:none}button{will-change:auto}}
 
 
 /* Fully custom in-page modal; no browser alert/confirm/prompt UI */
@@ -98,7 +96,6 @@ button:active{transform:translateY(3px) scale(.96);filter:brightness(.96)}
 .modal-actions button{margin:0}
 @keyframes modal-fade{from{opacity:0}to{opacity:1}}
 @keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(prefers-reduced-motion:reduce){.modal-overlay,.modal-card{animation:none}}
 
 
 /* Posisi tengah mengikuti area layar yang benar-benar terlihat */
@@ -139,4 +136,3 @@ body.play{height:var(--visible-height,100dvh);min-height:0;overflow:hidden}
 @keyframes shake{25%{transform:translateX(-10px) rotate(-6deg)}75%{transform:translateX(10px)}}
 .conf{position:fixed;z-index:40;bottom:25vh;width:11px;height:15px;border:1px solid #1d1233;pointer-events:none}
 .conf.dot{height:11px;border-radius:50%}.conf.strip{width:6px;height:22px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}

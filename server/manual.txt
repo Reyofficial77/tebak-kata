@@ -1,0 +1,14 @@
+# Isi soal manual di sini, satu baris per soal:
+# tingkat|JAWABAN|petunjuk|alamat sumber tepercaya
+# tingkat: easy, medium, atau hard. Baris tanpa sumber yang sah diabaikan.
+easy|BUMI|Planet ketiga dari Matahari|https://science.nasa.gov/solar-system/planets/
+easy|MARS|Planet yang dijuluki planet merah|https://science.nasa.gov/solar-system/planets/
+easy|VENUS|Planet kedua dari Matahari|https://science.nasa.gov/solar-system/planets/
+easy|KOMPAS|Alat penunjuk arah mata angin|https://en.wikipedia.org/wiki/Compass
+medium|JUPITER|Planet terbesar di tata surya|https://science.nasa.gov/solar-system/planets/
+medium|SATURNUS|Planet keenam dari Matahari, terkenal dengan cincinnya|https://science.nasa.gov/solar-system/planets/
+medium|NEPTUNUS|Planet terjauh dari Matahari|https://science.nasa.gov/solar-system/planets/
+medium|TERMOMETER|Alat untuk mengukur suhu|https://id.wikipedia.org/wiki/Termometer
+hard|BAROMETER|Alat untuk mengukur tekanan atmosfer|https://en.wikipedia.org/wiki/List_of_measuring_instruments
+hard|ANEMOMETER|Alat untuk mengukur kecepatan angin|https://en.wikipedia.org/wiki/List_of_measuring_instruments
+hard|HIGROMETER|Alat untuk mengukur kandungan air di udara|https://en.wikipedia.org/wiki/List_of_measuring_instruments

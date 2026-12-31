@@ -13,12 +13,13 @@ const cfg={master:100,sfx:100,music:100,theme:'light',lang:'id'},set={...cfg,...
 const t=s=>DICT[set.lang]?.[s]??s,L=(id,en,ms)=>({id,en,ms})[set.lang]||id;
 document.documentElement.lang=set.lang;
 let S=null,state='menu',diff='easy',dur=5;
-const LV={easy:['Mudah ●','Hewan, buah, profesi, kota'],medium:['Medium ●●','Tokoh, ibu kota, geografi'],hard:['Sulit ●●●','Sains, sejarah, budaya']};
+const LV={easy:['Mudah ●','Hewan, buah, benda, profesi'],medium:['Medium ●●','Tokoh, ibu kota, geografi'],hard:['Sulit ●●●','Sains, sejarah, budaya']};
 const playSfx=n=>Snd.play(n);
 Snd.update(set);
 addEventListener('pointerdown',Snd.start,{passive:true});addEventListener('keydown',Snd.start);
 let dlg,busy;
-const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,el=(t,c,h='')=>Object.assign(document.createElement(t),{className:c,innerHTML:h});
+const calm=()=>false, // animasi selalu aktif, pengaturan reduce motion perangkat diabaikan
+  el=(t,c,h='')=>Object.assign(document.createElement(t),{className:c,innerHTML:h});
 function paint(fn,color,drip){if(calm())return fn();busy=true;const o=el('div','ink'),C=['#ff3e9a','#ffd23f','#c8f135','#5b2bd9','#17c3e6'];
   for(let i=0;i<40;i++){const b=el('i','');b.style.cssText=`left:${(i%5)*25+Math.random()*10-5}%;top:${(i/5|0)*14+Math.random()*6-3}%;background:${color||C[i%5]};--x:${drip?0:(Math.random()-.5)*80}vw;--y:${drip?-110:90}vh;animation-delay:${Math.random()*.2}s`;o.append(b)}
   document.body.append(o);playSfx('splash');setTimeout(fn,550);setTimeout(()=>{o.remove();busy=false},1150)}

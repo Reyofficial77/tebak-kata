@@ -1,1 +1,1 @@
-{"name":"tebak-kata","private":true,"engines":{"node":">=18"},"scripts":{"start":"node server/server.js","soal":"node server/generate.js","verifikasi":"node server/generate.js verify","test":"node --test"}}
+{"name": "tebak-kata", "private": true, "engines": {"node": ">=18"}, "scripts": {"start": "node server/server.js", "test": "node --test", "latih": "node ai/train.js", "cari": "node ai/find.js", "terima": "node ai/find.js terima", "ambil": "node ai/ambil.js"}}

@@ -13,3 +13,12 @@ test('sesi lewat fungsi Vercel tanpa memori server',async()=>{
 });
 test('tiga bahasa bisa membuat soal',()=>{const api=require('./server/game');
   for(const lang of['id','en','ms'])for(const diff of['easy','medium','hard'])for(let i=0;i<10;i++)assert(api.session({diff,dur:5,lang}).ids.length>=4,lang+diff)});
+test('AI pencari soal',()=>{const find=require('./ai/find'),r=find('Jangkrik adalah serangga yang berbunyi nyaring pada malam hari. Ini adalah daftar yang belum lengkap.',require('./ai/model.json'),F);
+  assert.equal(r.length,1);assert.equal(r[0].answer,'JANGKRIK')});
+test('hanya sumber tepercaya',()=>{const{baca}=require('./ai/sumber'),bersih=require('./ai/ambil');
+  assert.equal(baca('Kompas adalah alat.'),null);assert.equal(baca('Sumber: https://blog.example.com/a\nx'),null);
+  assert(baca('Sumber: https://id.wikipedia.org/wiki/Kompas\nx'));assert.equal(bersih('<p><b>Kompas</b> adalah alat.<sup>1</sup></p>'),'Kompas adalah alat.')});
+test('AI tersambung ke server',()=>{const fs=require('fs'),f='./teks/_uji.txt';fs.writeFileSync(f,'Sumber: https://id.wikipedia.org/wiki/Narwhal\nNarwhal merupakan mamalia laut bergading panjang di Arktik.\n');
+  try{delete require.cache[require.resolve('./server/game')];const api=require('./server/game');let ada=false;for(let i=0;i<300&&!ada;i++)ada=['easy','medium','hard'].some(diff=>api.session({diff,dur:5,lang:'id'}).ids.some(x=>x.startsWith('ai_')));assert(ada)}finally{fs.unlinkSync(f)}});
+test('soal manual terbaca',()=>{const api=require('./server/game');let ada=false;
+  for(let i=0;i<300&&!ada;i++)ada=api.session({diff:'medium',dur:5,lang:'id'}).ids.some(x=>x.startsWith('man_'));assert(ada)});
