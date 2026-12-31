@@ -1,0 +1,1 @@
+{"name":"tebak-kata","private":true,"engines":{"node":">=18"},"scripts":{"start":"node server/server.js","soal":"node server/generate.js","verifikasi":"node server/generate.js verify","test":"node --test"}}

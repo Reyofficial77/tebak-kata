@@ -1,14 +1,14 @@
 # Tebak Kata
 
-Buka `index.html` di browser. Tanpa instalasi dan build.
+Butuh Node.js 18+.
 
-- Tes: `node --test`
-- Deploy: unggah folder ini ke hosting statis (Vercel, Netlify, GitHub Pages).
-- Tambah soal: tambahkan objek di `facts.js` (id, answer, clue, difficulty, source, language).
+1. Atur `ANTHROPIC_API_KEY` di environment (jangan ditaruh di folder `public`).
+2. `npm run verifikasi` memeriksa soal lama ke Wikipedia.
+3. `npm run soal` menambah soal baru.
+4. `npm start`, lalu buka http://localhost:3000
 
-## Batasan
-- Sumber fakta masih tautan pencarian Wikipedia dan belum diverifikasi manual.
-- Jawaban bisa dilihat lewat developer tools.
-- Deteksi offline dan tab tersembunyi tergantung browser.
-- Data hanya di LocalStorage.
-- Belum ada: integration test, sitemap dan canonical URL (butuh domain), TypeScript.
+Tanpa API key, game tetap jalan memakai soal di `server/bank.json`.
+
+Deploy ke hosting yang menjalankan Node terus-menerus (bukan hosting statis). Sesi disimpan di memori, jadi hilang saat server restart, dan hanya cocok untuk satu instance.
+
+Verifikasi bersifat otomatis; tinjau manual sebelum dipakai untuk hal penting.
