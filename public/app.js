@@ -53,9 +53,9 @@ function modal(title,text,acts,{icon='!',input}={}){
     if(e.key==='Tab'){const f=[...dlg.querySelectorAll('input,button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
   (field||bs[0]).focus();
 }
-const uiAlert=(t,m,done,icon)=>modal(t,m,[[t('Oke'),()=>{shut();done?.()}]],{icon});
-const uiConfirm=(t,m,yes,label,icon)=>modal(t,m,[[t('Batal'),shut],[label,()=>{shut();yes()}]],{icon});
-const uiPrompt=(t,m,ph,done,icon)=>modal(t,m,[[t('Batal'),shut],[t('Lanjut'),v=>done((v||'').trim())]],{icon,input:ph});
+const uiAlert=(judul,m,done,icon)=>modal(judul,m,[[t('Oke'),()=>{shut();done?.()}]],{icon});
+const uiConfirm=(judul,m,yes,label,icon)=>modal(judul,m,[[t('Batal'),shut],[label,()=>{shut();yes()}]],{icon});
+const uiPrompt=(judul,m,ph,done,icon)=>modal(judul,m,[[t('Batal'),shut],[t('Lanjut'),v=>done((v||'').trim())]],{icon,input:ph});
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.key)return;Snd.start();b.dataset.s!=='none'&&playSfx(b.dataset.s||'click');if(calm())return;b.animate([{transform:'scale(1)'},{transform:'scale(.92)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.2,1.5,.5,1)'})},true);
 function page(st,html,acts={}){shut();state=st;document.body.className=st==='playing'?'play':st;app.innerHTML=html;
   app.classList.remove('page-enter');if(!calm()){void app.offsetWidth;app.classList.add('page-enter')}
@@ -65,8 +65,8 @@ const btn=(a,t,c='',s=/^(play|set|cred|go|again|l)\b/.test(a)?'nav':'')=>`<butto
 const back=()=>btn('menu',t('← Menu'),'nav-back','back');
 function menu(){page('menu',`<img class="logo" src="icon.svg" alt=""><h1>Tebak Kata</h1><p>${t("Teka-teki silang bahasa Indonesia. Pilih level, isi kotak, kejar skor. Ada timer dan hint.")}</p>${btn('play',t('Play'),'big p')}${btn('set',t('Settings'),'big')}${btn('cred',t('Credits'),'big')}`,{play:levels,set:settings,cred:credits})}
 const INFO={easy:'Kata sehari-hari dengan petunjuk yang gampang ditebak. Cocok untuk pemanasan.',medium:'Butuh wawasan lebih luas tentang tokoh, negara, dan alam Indonesia maupun dunia.',hard:'Istilah ilmiah dan sejarah untuk pemain yang suka tantangan.'};
-function levels(){page('difficulty-selection',`${back()}<h2>${t("Pilih kesulitan")}</h2>`+Object.entries(LV).map(([k,v])=>btn('l:'+k,`<b>${t(v[0])}</b><small>${L('Rekomendasi usia','Recommended age','Umur disyorkan')}: ${{easy:7,medium:12,hard:16}[k]}+</small><span>${set.lang==='id'?INFO[k]:t('cap_'+k)}</span>${set.lang==='id'?`<small>Tema: ${v[1]}</small>`:''}`,'card '+k,'nav')).join(''),{menu,l:k=>{diff=k;dur=5;durations()}})}
-function durations(){page('duration-selection',`${back()}<h2>${t("Durasi")}</h2>`+[5,10,15].map(m=>btn('d:'+m,(m===dur?'✓ ':'')+m+t(' menit'),m===dur?'p':'')).join('')+btn('go',t('Mulai'),'big p'),{menu,d:m=>{dur=+m;durations()},go:start})}
+function levels(){page('difficulty-selection',`<div class="page-head">${back()}<h2>${t("Pilih kesulitan")}</h2></div>`+Object.entries(LV).map(([k,v])=>btn('l:'+k,`<b>${t(v[0])}</b><small>${L('Rekomendasi usia','Recommended age','Umur disyorkan')}: ${{easy:7,medium:12,hard:16}[k]}+</small><span>${set.lang==='id'?INFO[k]:t('cap_'+k)}</span>${set.lang==='id'?`<small>Tema: ${v[1]}</small>`:''}`,'card '+k,'nav')).join(''),{menu,l:k=>{diff=k;dur=5;durations()}})}
+function durations(){page('duration-selection',`<div class="page-head">${back()}<h2>${t("Durasi")}</h2></div>`+[5,10,15].map(m=>btn('d:'+m,(m===dur?'✓ ':'')+m+t(' menit'),m===dur?'p':'')).join('')+btn('go',t('Mulai'),'big p'),{menu,d:m=>{dur=+m;durations()},go:start})}
 async function api(p,body){const r=await fetch('/api/'+p,{method:'POST',body:JSON.stringify(body),keepalive:true,signal:AbortSignal.timeout(7000)});if(!r.ok)throw{status:r.status};return r.json()}
 // Permintaan sesi dikirim berurutan supaya token terbaru tidak tertimpa yang lama.
 let queue=Promise.resolve();
@@ -160,7 +160,7 @@ function confetti(n){if(calm())return;const C=['#ff3e9a','#ffd23f','#c8f135','#5
     const x=(left?1:-1)*(10+Math.random()*80),y=-(30+Math.random()*60);
     e.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${x*.8}vw,${y}vh) rotate(400deg)`,offset:.35},{transform:`translate(${x}vw,20vh) rotate(1100deg)`,opacity:0}],{duration:2200+Math.random()*1400,easing:'cubic-bezier(.15,.6,.5,1)',fill:'forwards'}).onfinish=()=>e.remove()}}
 function settings(){const st=load('stats',{started:0,done:0,cancelled:0,best:0});
-  page('settings',`${back()}<h2>Settings</h2><section class="settings-volumes">`+
+  page('settings',`<div class="page-head">${back()}<h2>Settings</h2></div><section class="settings-volumes">`+
   ['master','music','sfx'].map(k=>`<label class="volume-control"><span class="volume-head"><span>${({master:t('Volume utama'),music:t('Musik latar'),sfx:t('Efek suara')})[k]}</span><output>${set[k]}</output></span><input type="range" min="0" max="200" step="5" value="${set[k]}" name="${k}"></label>`).join('')+
   `</section><section class="settings-section"><h3>${({id:'Bahasa',en:'Language',ms:'Bahasa'})[set.lang]}</h3>`+[['id','Indonesia'],['en','English'],['ms','Melayu']].map(([k,v])=>btn('lang:'+k,(set.lang===k?'✓ ':'')+v,set.lang===k?'p':'')).join('')+`</section><div class="settings-actions">${btn('theme',set.theme==='dark'?t('Light Mode'):t('Dark Mode'))}${btn('reset',t('Reset pengaturan'))}</div>`+
   `<section class="settings-section"><h3>${t("Statistik")}</h3><p>${L('Dimulai','Started','Dimulakan')} ${st.started}, ${L('selesai','finished','selesai')} ${st.done}, ${L('batal','cancelled','batal')} ${st.cancelled}, ${L('terbaik','best','terbaik')} ${st.best}, ${L('rata-rata','average','purata')} ${st.done?Math.round(st.sum/st.done):0}</p></section>`+
@@ -172,7 +172,7 @@ function settings(){const st=load('stats',{started:0,done:0,cancelled:0,best:0})
   app.querySelectorAll('.volume-control input').forEach(i=>{i.oninput=()=>{set[i.name]=+i.value;i.closest('.volume-control').querySelector('output').value=i.value;save('settings',set);Snd.update(set)};
     i.onchange=()=>i.name!=='music'&&playSfx('good')})}
 function apply(){Snd.update(set);document.documentElement.dataset.theme=set.theme;save('settings',set)}
-function credits(){page('credits',`${back()}<h2>Tebak Kata</h2><p>© ${new Date().getFullYear()} Tebak Kata Studio. ${L('Lisensi MIT','MIT License','Lesen MIT')} (<a href="LICENSE">LICENSE</a>). ${L('Tampilan dan suara dibuat dengan kode.','Visuals and sounds are made with code.','Paparan dan bunyi dibuat dengan kod.')}</p>`,{menu})}
+function credits(){page('credits',`<div class="page-head">${back()}<h2>Tebak Kata</h2></div><p>© ${new Date().getFullYear()} Tebak Kata Studio. ${L('Lisensi MIT','MIT License','Lesen MIT')} (<a href="LICENSE">LICENSE</a>). ${L('Tampilan dan suara dibuat dengan kode.','Visuals and sounds are made with code.','Paparan dan bunyi dibuat dengan kod.')}</p>`,{menu})}
 setInterval(()=>{tick();countdown()},250);
 addEventListener('visibilitychange',()=>document.hidden&&pause(true));addEventListener('offline',()=>pause(true));addEventListener('pagehide',()=>pause(true));document.addEventListener('freeze',()=>pause(true));
 let pinging=false;setInterval(async()=>{if(state!=='playing'||pinging)return;pinging=true;try{await call('act',S,{a:'ping'})}catch(e){gone(e)?cancel():pause(true)}finally{pinging=false}},5000);
