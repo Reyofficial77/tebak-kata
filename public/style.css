@@ -172,3 +172,12 @@ main{max-width:760px}
 @media(max-width:899px) and (max-height:700px){.play main>.wrap{min-height:200px}}
 @media(min-width:900px) and (min-height:520px){.acts{display:contents}}
 @media(orientation:landscape) and (max-height:520px){.play main>.acts{grid-column:2}}
+/* Riwayat: tiga kartu terlihat, sisanya digulir */
+.history-list{max-height:231px;overflow-y:auto;overscroll-behavior:contain}
+.history-list li{min-height:71px;margin:0 0 6px}.history-list li:last-child{margin-bottom:0}
+/* Halaman utama selalu muat satu layar */
+body.menu{height:var(--visible-height,100dvh);min-height:0;overflow:hidden}
+.menu main{max-height:100%;overflow-y:auto;margin-top:auto;margin-bottom:auto}
+.menu .logo{width:clamp(60px,18dvh,140px);height:clamp(60px,18dvh,140px)}
+.menu h1{font-size:clamp(34px,8dvh,52px);margin:1dvh 0}.menu p{margin:1dvh 0}
+.menu main button{min-height:clamp(40px,7dvh,56px);margin-top:.6dvh;margin-bottom:.6dvh}
