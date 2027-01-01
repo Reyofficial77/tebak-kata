@@ -12,3 +12,24 @@ medium|TERMOMETER|Alat untuk mengukur suhu|https://id.wikipedia.org/wiki/Termome
 hard|BAROMETER|Alat untuk mengukur tekanan atmosfer|https://en.wikipedia.org/wiki/List_of_measuring_instruments
 hard|ANEMOMETER|Alat untuk mengukur kecepatan angin|https://en.wikipedia.org/wiki/List_of_measuring_instruments
 hard|HIGROMETER|Alat untuk mengukur kandungan air di udara|https://en.wikipedia.org/wiki/List_of_measuring_instruments
+# Kolom ke-5 (opsional): en atau ms. Tanpa kolom itu berarti Indonesia.
+easy|EARTH|Third planet from the Sun|https://science.nasa.gov/solar-system/planets/|en
+easy|BUMI|Planet ketiga dari Matahari|https://science.nasa.gov/solar-system/planets/|ms
+easy|MARS|Known as the red planet|https://science.nasa.gov/solar-system/planets/|en
+easy|MARIKH|Digelar planet merah|https://science.nasa.gov/solar-system/planets/|ms
+easy|COMPASS|Device that shows north, south, east and west|https://en.wikipedia.org/wiki/Compass|en
+easy|KOMPAS|Alat penunjuk arah|https://en.wikipedia.org/wiki/Compass|ms
+medium|VENUS|Second planet from the Sun|https://science.nasa.gov/solar-system/planets/|en
+medium|ZUHRAH|Planet kedua dari Matahari|https://science.nasa.gov/solar-system/planets/|ms
+medium|JUPITER|Largest planet in the solar system|https://science.nasa.gov/solar-system/planets/|en
+medium|MUSYTARI|Planet terbesar dalam sistem suria|https://science.nasa.gov/solar-system/planets/|ms
+medium|SATURN|Sixth planet from the Sun, famous for its rings|https://science.nasa.gov/solar-system/planets/|en
+medium|ZUHAL|Planet keenam, terkenal dengan gelangnya|https://science.nasa.gov/solar-system/planets/|ms
+medium|NEPTUNE|Farthest planet from the Sun|https://science.nasa.gov/solar-system/planets/|en
+medium|NEPTUN|Planet paling jauh dari Matahari|https://science.nasa.gov/solar-system/planets/|ms
+hard|BAROMETER|Measures atmospheric pressure|https://en.wikipedia.org/wiki/List_of_measuring_instruments|en
+hard|BAROMETER|Mengukur tekanan atmosfera|https://en.wikipedia.org/wiki/List_of_measuring_instruments|ms
+hard|ANEMOMETER|Measures wind speed|https://en.wikipedia.org/wiki/List_of_measuring_instruments|en
+hard|ANEMOMETER|Mengukur kelajuan angin|https://en.wikipedia.org/wiki/List_of_measuring_instruments|ms
+hard|HYGROMETER|Measures water in the air|https://en.wikipedia.org/wiki/List_of_measuring_instruments|en
+hard|HIGROMETER|Mengukur kandungan air di udara|https://en.wikipedia.org/wiki/List_of_measuring_instruments|ms

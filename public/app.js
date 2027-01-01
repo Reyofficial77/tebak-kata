@@ -102,7 +102,7 @@ function game(){
       if(e.key==='Backspace'&&!el.value){e.preventDefault();erase()}}});
   $('.kbd').querySelectorAll('button').forEach(b=>{const press=()=>b.dataset.key==='⌫'?erase():put(b.dataset.key);
     b.onpointerdown=e=>{e.preventDefault();Snd.start();press()};b.onclick=e=>{if(!e.detail)press()}});
-  const wr=$('.wrap'),rows=Math.max(...xy.map(p=>p[1]))+1,fit=()=>grid.style.setProperty('--s',Math.max(24,Math.min(52,Math.floor((wr.clientWidth-8-3*(n-1))/n),Math.floor((wr.clientHeight-8-3*(rows-1))/rows)))+'px');
+  const wr=$('.wrap'),rows=Math.max(...xy.map(p=>p[1]))+1,fit=()=>grid.style.setProperty('--s',Math.max(24,Math.min(innerWidth>=900?64:52,Math.floor((wr.clientWidth-8-3*(n-1))/n),Math.floor((wr.clientHeight-8-3*(rows-1))/rows)))+'px');
   new ResizeObserver(fit).observe(wr);fit();
   mark()}
 function write(ch){S.letters[S.cur]=ch;$(`[data-k="${S.cur}"] input`).value=ch}

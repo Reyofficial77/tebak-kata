@@ -12,4 +12,7 @@ for(const[name,rows]of Object.entries(sets)){
 const uji=fs.readFileSync(path.join(__dirname,'uji.txt'),'utf8').trim().split('\n'),skor={'+':0,'-':0};
 for(const u of uji){const t=u.slice(1),baik=!UMUM.test(t)&&prob(out.clue,tokens(t))>.5;skor[u[0]]+=baik===(u[0]==='+')}
 console.log('ujian terpisah: menerima',skor['+'],'/15, menolak',skor['-'],'/15');
+for(const l of['en','ms']){const d=require('./lang').data(l),rows=d.good.map(x=>[tokens(x),'baik']).concat(d.bad.map(x=>[tokens(x),'buruk']));
+  let g=0,b=0;rows.forEach(([f,y],i)=>{const ok=(prob(fit(rows.filter((_,j)=>j!==i)),f)>.5)===(y==='baik');if(ok)y==='baik'?g++:b++});
+  console.log(l,'menerima',g+'/'+d.good.length,'menolak',b+'/'+d.bad.length);out['clue_'+l]=fit(rows)}
 fs.writeFileSync(path.join(__dirname,'model.json'),JSON.stringify(out));

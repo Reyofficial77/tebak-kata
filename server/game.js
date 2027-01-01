@@ -7,15 +7,15 @@ const capitals=require('./capitals'),easy=require('./easy');
 const CITY=['MEDAN','PADANG','BANDUNG'],simple=a=>a.length<=6&&!CITY.includes(a)&&a!=='KOMODO';
 // AI pencari soal: membaca teks/*.txt saat server mulai, hanya memakai hasil yang sangat yakin.
 const fs=require('fs'),path=require('path'),find=require('../ai/find'),model=require('../ai/model.json'),{baca}=require('../ai/sumber');
-let found;
-function mined(){if(found)return found;const dir=path.join(__dirname,'..','teks');
-  try{const docs=fs.readdirSync(dir).filter(f=>f.endsWith('.txt')).map(f=>baca(fs.readFileSync(path.join(dir,f),'utf8'))).filter(Boolean);
-    found=find(docs.map(d=>d.isi).join('\n'),model,loadBank()).filter(c=>c.yakin>=.8).map(c=>({id:'ai_'+c.answer,answer:c.answer,clue:c.clue,difficulty:c.difficulty==='easy'&&c.answer.length>6?'medium':c.difficulty}))}catch(e){console.error(e.message);found=[]}
-  return found}
+const found={};
+function mined(lang){if(found[lang])return found[lang];const dir=path.join(__dirname,'..','teks');
+  try{const docs=fs.readdirSync(dir).filter(f=>f.endsWith('.txt')).map(f=>baca(fs.readFileSync(path.join(dir,f),'utf8'))).filter(d=>d&&d.lang===lang);
+    found[lang]=find(docs.map(d=>d.isi).join('\n'),model,lang==='id'?loadBank():[],lang).filter(c=>c.yakin>=.8).map(c=>({id:`ai_${lang}_${c.answer}`,answer:c.answer,clue:c.clue,difficulty:c.difficulty==='easy'&&c.answer.length>6?'medium':c.difficulty}))}catch(e){console.error(e.message);found[lang]=[]}
+  return found[lang]}
 // Soal isian manual (server/manual.txt), hanya yang bersumber tepercaya.
-function manual(){return fs.readFileSync(path.join(__dirname,'manual.txt'),'utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>{
-  const[difficulty,answer,clue,url]=l.split('|').map(x=>x.trim());
-  return['easy','medium','hard'].includes(difficulty)&&/^[A-Z]{3,10}$/.test(answer)&&clue&&url&&baca(`Sumber: ${url}\n`)?{id:'man_'+answer,answer,clue,difficulty}:null}).filter(Boolean)}
+function manual(lang){return fs.readFileSync(path.join(__dirname,'manual.txt'),'utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>{
+  const[difficulty,answer,clue,url,bahasa='id']=l.split('|').map(x=>x.trim());
+  return bahasa===lang&&['easy','medium','hard'].includes(difficulty)&&/^[A-Z]{3,10}$/.test(answer)&&clue&&url&&baca(`Sumber: ${url}\n`)?{id:`man_${lang}_${answer}`,answer,clue,difficulty}:null}).filter(Boolean)}
 const GUARD=9e4,SILENT=2e4;
 const KEY=createHash('sha256').update(process.env.SESSION_SECRET||JSON.stringify(loadBank().slice(0,20))).digest();
 const seal=s=>{const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',KEY,iv),d=Buffer.concat([c.update(JSON.stringify(s)),c.final()]);return Buffer.concat([iv,c.getAuthTag(),d]).toString('base64url')};
@@ -32,7 +32,7 @@ const api={
   session({diff,dur,seen,lang='id'}){
     if(!['id','en','ms'].includes(lang))fail(400);
     if(!['easy','medium','hard'].includes(diff)||![5,10,15].includes(dur))fail(400);
-    const all=(lang==='id'?loadBank().concat(manual(),mined()):[]).concat(capitals(lang),easy(lang)).filter(f=>f.difficulty===diff&&(diff!=='easy'||simple(f.answer))),old=Array.isArray(seen)?seen:[],used=new Set(old);
+    const all=(lang==='id'?loadBank():[]).concat(manual(lang),mined(lang)).concat(capitals(lang),easy(lang)).filter(f=>f.difficulty===diff&&(diff!=='easy'||simple(f.answer))),old=Array.isArray(seen)?seen:[],used=new Set(old);
     let pool=all.filter(f=>!used.has(f.id));
     // Stok baru menipis: tambah dari yang paling lama tidak muncul (seen berurutan terbaru dulu).
     if(pool.length<24)pool=pool.concat(all.filter(f=>used.has(f.id)).sort((x,y)=>old.indexOf(y.id)-old.indexOf(x.id)).slice(0,24-pool.length));

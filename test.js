@@ -22,3 +22,6 @@ test('AI tersambung ke server',()=>{const fs=require('fs'),f='./teks/_uji.txt';f
   try{delete require.cache[require.resolve('./server/game')];const api=require('./server/game');let ada=false;for(let i=0;i<300&&!ada;i++)ada=['easy','medium','hard'].some(diff=>api.session({diff,dur:5,lang:'id'}).ids.some(x=>x.startsWith('ai_')));assert(ada)}finally{fs.unlinkSync(f)}});
 test('soal manual terbaca',()=>{const api=require('./server/game');let ada=false;
   for(let i=0;i<300&&!ada;i++)ada=api.session({diff:'medium',dur:5,lang:'id'}).ids.some(x=>x.startsWith('man_'));assert(ada)});
+test('AI English dan Melayu',()=>{const find=require('./ai/find'),m=require('./ai/model.json');
+  assert.equal(find('A barometer is a device used to measure air pressure.',m,[],'en')[0].answer,'BAROMETER');
+  assert.equal(find('Barometer ialah alat untuk mengukur tekanan udara.',m,[],'ms')[0].answer,'BAROMETER')});

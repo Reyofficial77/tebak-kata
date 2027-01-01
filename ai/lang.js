@@ -1,0 +1,13 @@
+'use strict';
+// Pola kalimat, saringan, dan data latih petunjuk untuk English dan Melayu.
+const easy=require('../server/easy');
+const split=s=>s.trim().split('|');
+const EXTRA={en:split(`a device used to measure air pressure|an instrument that measures wind speed|the largest planet in the solar system|a large mammal that lives in the ocean|a book that explains the meaning of words|a tool used to cut paper|a person who flies an aircraft|a building where people borrow books|a sweet food made by bees|a vehicle that travels on rails`),
+ ms:split(`alat untuk mengukur tekanan udara|alat yang mengukur kelajuan angin|planet terbesar dalam sistem suria|mamalia besar yang hidup di lautan|buku yang menerangkan maksud perkataan|alat untuk memotong kertas|orang yang menerbangkan kapal terbang|bangunan tempat meminjam buku|makanan manis yang dihasilkan lebah|kenderaan yang bergerak di atas rel`)};
+const BAD={en:split(`one of the most discussed things|something we will look at later|the following list of examples|a topic covered in this article|what many people like best|the reason why it happened|a name that may refer to several things|not the same as mentioned above|a good choice in my opinion|the next step in the plan|still unknown to this day|part of a longer story|the one who came yesterday|an article that needs cleanup|the best way to do it|a matter of some debate|the result of that process|as described earlier|news that spread this morning|a moment everyone was waiting for`),
+ ms:split(`salah satu perkara yang sering dibincangkan|sesuatu yang akan kita lihat nanti|senarai contoh yang berikut|topik yang dibincangkan dalam rencana ini|yang paling disukai ramai orang|sebab mengapa ia berlaku|nama yang boleh merujuk kepada beberapa perkara|tidak sama seperti yang disebut di atas|pilihan yang baik pada pendapat saya|langkah seterusnya dalam rancangan itu|masih tidak diketahui hingga kini|sebahagian daripada cerita yang panjang|dia yang datang semalam|rencana yang perlu dikemas|cara terbaik untuk melakukannya|perkara yang masih diperdebatkan|hasil daripada proses tersebut|seperti yang diterangkan sebelum ini|berita yang tersebar pagi tadi|saat yang ditunggu oleh semua`)};
+const RULE={
+ en:{line:/^(?:(?:An?|The)\s+)?(\p{L}{3,10})\s+(?:is|are)\s+(.+?)[.!?]?$/u,skip:/^(one of|something|the following|not |part of|as )|\b(this|that|above|below|later|yesterday|my|our|we)\b/i},
+ ms:{line:/^(?:Sebuah\s+|Seekor\s+)?(\p{L}{3,10})\s+(?:ialah|adalah|merupakan)\s+(.+?)[.!?]?$/u,skip:/^(salah satu|sesuatu|perkara |yang |sebahagian|tidak |bukan |seperti )|\b(ini|itu|tersebut|di atas|nanti|semalam|saya|kita)\b/i}};
+const data=l=>({good:easy(l).map(f=>f.clue).concat(EXTRA[l]),bad:BAD[l]});
+module.exports={RULE,data};

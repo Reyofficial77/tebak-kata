@@ -136,3 +136,23 @@ body.play{height:var(--visible-height,100dvh);min-height:0;overflow:hidden}
 @keyframes shake{25%{transform:translateX(-10px) rotate(-6deg)}75%{transform:translateX(10px)}}
 .conf{position:fixed;z-index:40;bottom:25vh;width:11px;height:15px;border:1px solid #1d1233;pointer-events:none}
 .conf.dot{height:11px;border-radius:50%}.conf.strip{width:6px;height:22px}
+@media(min-width:900px) and (min-height:520px){
+main{max-width:760px}
+.difficulty-selection main{max-width:1000px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px;align-content:start}
+.difficulty-selection main>:not(.card){grid-column:1/-1;justify-self:center}
+.difficulty-selection .card{margin:12px 0;height:calc(100% - 24px)}
+.settings main{max-width:1000px;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+.settings main>:not(.settings-section){grid-column:1/-1}
+.play main{display:grid;max-width:1200px;gap:0 8px;padding:16px 24px;grid-template-columns:minmax(0,1fr) repeat(3,130px);grid-template-rows:auto auto auto auto auto auto minmax(0,1fr) auto}
+.play main>header{grid-area:1/1/2/-1}
+.play main>h2,.play main>.clues,.play main>progress,.play main>#info{display:block}
+.play main{overflow:hidden;grid-auto-rows:auto}
+.play main>.wrap{grid-area:2/1/9/2;height:calc(var(--visible-height,100dvh) - 100px);min-height:0}
+.play main>.kbd{grid-area:8/2/9/-1}
+.play main>h2{grid-area:2/2/3/-1}
+.play main>#info{grid-area:3/2/4/-1}
+.play main>progress{grid-area:4/2/5/-1}
+.play main>#now{grid-area:5/2/6/-1}
+.play main>button:nth-of-type(1){grid-area:6/2}.play main>button:nth-of-type(2){grid-area:6/3}.play main>button:nth-of-type(3){grid-area:6/4}
+.play main>.clues{grid-area:7/2/8/-1;min-height:0;text-align:left}
+}
