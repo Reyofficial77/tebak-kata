@@ -2,7 +2,7 @@
  {
   "id": "easy_01",
   "answer": "GAJAH",
-  "clue": "Hewan darat besar berbelalai",
+  "clue": "Hewan besar yang punya belalai",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
@@ -46,7 +46,7 @@
  {
   "id": "easy_05",
   "answer": "PISANG",
-  "clue": "Buah kuning yang tumbuh bersisir",
+  "clue": "Buah panjang berkulit kuning",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
@@ -57,7 +57,7 @@
  {
   "id": "easy_06",
   "answer": "MANGGA",
-  "clue": "Buah dari pohon Mangifera indica",
+  "clue": "Buah manis berbiji besar, enak dibuat jus",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
@@ -68,7 +68,7 @@
  {
   "id": "easy_07",
   "answer": "DURIAN",
-  "clue": "Buah berduri dengan aroma tajam",
+  "clue": "Buah berduri dengan bau menyengat",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
@@ -90,7 +90,7 @@
  {
   "id": "easy_09",
   "answer": "DOKTER",
-  "clue": "Profesi yang memeriksa dan mengobati pasien",
+  "clue": "Orang yang mengobati orang sakit",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
@@ -101,7 +101,7 @@
  {
   "id": "easy_10",
   "answer": "PETANI",
-  "clue": "Profesi yang menanam bahan pangan",
+  "clue": "Orang yang menanam padi di sawah",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",
@@ -145,7 +145,7 @@
  {
   "id": "easy_14",
   "answer": "PAYUNG",
-  "clue": "Benda pelindung dari hujan",
+  "clue": "Dipakai agar tidak basah saat hujan",
   "difficulty": "easy",
   "source": {
    "name": "Wikipedia bahasa Indonesia (belum diverifikasi manual)",

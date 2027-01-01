@@ -156,3 +156,19 @@ main{max-width:760px}
 .play main>button:nth-of-type(1){grid-area:6/2}.play main>button:nth-of-type(2){grid-area:6/3}.play main>button:nth-of-type(3){grid-area:6/4}
 .play main>.clues{grid-area:7/2/8/-1;min-height:0;text-align:left}
 }
+/* Riwayat: satu baris per permainan */
+.settings-section .history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px}
+.history-item b{display:block}.history-item small{display:block;opacity:.75;font-size:14px}
+.history-item span{flex:none;border-radius:99px;padding:4px 12px;font-weight:700;font-size:15px;color:#1d1233}
+.history-item .skor{background:var(--lm)}.history-item .batal{background:#ffc2dc}
+/* Keyboard mengikuti tinggi dan lebar layar */
+.play main .kbd>div{gap:clamp(3px,1vw,7px);margin-top:clamp(5px,.9dvh,9px)}
+.play main .kbd button{max-width:none;min-height:clamp(44px,7.2dvh,68px);font-size:clamp(20px,min(5.5vw,3.4dvh),30px)}
+.play main .kbd button[data-key="⌫"]{max-width:none}
+.play main .kbd{width:100%}
+@media(max-height:520px){.play main .kbd button{min-height:11dvh;font-size:18px}}
+.acts{display:flex;gap:6px;flex:none}.play .acts button{flex:1;margin:2px 0;min-height:40px}
+@media(max-width:899px){.play main>progress{display:none}.play main>.wrap{min-height:260px}.play main>.clues{flex:1 1 0;min-height:0}.play main>h2{display:none}}
+@media(max-width:899px) and (max-height:700px){.play main>.wrap{min-height:200px}}
+@media(min-width:900px) and (min-height:520px){.acts{display:contents}}
+@media(orientation:landscape) and (max-height:520px){.play main>.acts{grid-column:2}}
