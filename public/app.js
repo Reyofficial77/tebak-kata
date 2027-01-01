@@ -23,6 +23,12 @@ const calm=()=>false, // animasi selalu aktif, pengaturan reduce motion perangka
 function paint(fn,color,drip){if(calm())return fn();busy=true;const o=el('div','ink'),C=['#ff3e9a','#ffd23f','#c8f135','#5b2bd9','#17c3e6'];
   for(let i=0;i<40;i++){const b=el('i','');b.style.cssText=`left:${(i%5)*25+Math.random()*10-5}%;top:${(i/5|0)*14+Math.random()*6-3}%;background:${color||C[i%5]};--x:${drip?0:(Math.random()-.5)*80}vw;--y:${drip?-110:90}vh;animation-delay:${Math.random()*.2}s`;o.append(b)}
   document.body.append(o);playSfx('splash');setTimeout(fn,550);setTimeout(()=>{o.remove();busy=false},1150)}
+function swipe(n){let x=null;
+  n.onpointerdown=e=>{x=e.clientX;n.setPointerCapture(e.pointerId);clearTimeout(n._timer)};
+  n.onpointermove=e=>{if(x===null)return;const d=e.clientX-x;n.style.translate=d+'px';n.style.opacity=Math.max(.2,1-Math.abs(d)/250)};
+  n.onpointerup=n.onpointercancel=e=>{if(x===null)return;const d=e.clientX-x;x=null;
+    if(Math.abs(d)>70){n.style.transition='translate .2s,opacity .2s';n.style.translate=(d>0?'110vw':'-110vw');n.style.opacity=0;setTimeout(()=>n.remove(),200)}
+    else{n.style.translate='';n.style.opacity='';n._timer=setTimeout(()=>n.remove(),2000)}}}
 function toast(msg,type='ok'){
   const host=$('#toasts'),key=type+'|'+String(msg),existing=[...host.children].find(t=>t.dataset.key===key);
   if(existing){
@@ -39,7 +45,7 @@ function toast(msg,type='ok'){
   t.dataset.key=key;t.dataset.count='1';
   t.querySelector('.toast-icon').textContent=type==='ok'?'✓':'!';
   t.querySelector('.toast-message').textContent=String(msg);
-  host.append(t);t._timer=setTimeout(()=>t.remove(),3000);
+  host.append(t);swipe(t);t._timer=setTimeout(()=>t.remove(),3000);
 }
 function shut(){dlg?.remove();dlg=null}
 function modal(title,text,acts,{icon='!',input}={}){
@@ -67,7 +73,11 @@ function menu(){page('menu',`<img class="logo" src="icon.svg" alt=""><h1>Tebak K
 const INFO={easy:'Kata sehari-hari dengan petunjuk yang gampang ditebak. Cocok untuk pemanasan.',medium:'Butuh wawasan lebih luas tentang tokoh, negara, dan alam Indonesia maupun dunia.',hard:'Istilah ilmiah dan sejarah untuk pemain yang suka tantangan.'};
 function levels(){page('difficulty-selection',`<div class="page-head">${back()}<h2>${t("Pilih kesulitan")}</h2></div>`+Object.entries(LV).map(([k,v])=>btn('l:'+k,`<b>${t(v[0])}</b><small>${L('Rekomendasi usia','Recommended age','Umur disyorkan')}: ${{easy:7,medium:12,hard:16}[k]}+</small><span>${set.lang==='id'?INFO[k]:t('cap_'+k)}</span>${set.lang==='id'?`<small>Tema: ${v[1]}</small>`:''}`,'card '+k,'nav')).join(''),{menu,l:k=>{diff=k;dur=5;durations()}})}
 function durations(){page('duration-selection',`<div class="page-head">${back()}<h2>${t("Durasi")}</h2></div>`+[5,10,15].map(m=>btn('d:'+m,(m===dur?'✓ ':'')+m+t(' menit'),m===dur?'p':'')).join('')+btn('go',t('Mulai'),'big p'),{menu,d:m=>{dur=+m;durations()},go:start})}
-async function api(p,body){const r=await fetch('/api/'+p,{method:'POST',body:JSON.stringify(body),keepalive:true,signal:AbortSignal.timeout(7000)});if(!r.ok)throw{status:r.status};return r.json()}
+const isLocal=()=>S?.tk?.startsWith('L:');
+async function api(p,body){
+  if(body.token?.startsWith('L:'))return local(p,body);
+  try{const r=await fetch('/api/'+p,{method:'POST',body:JSON.stringify(body),keepalive:true,signal:AbortSignal.timeout(7000)});if(!r.ok)throw{status:r.status};return await r.json()}
+  catch(e){if(p!=='session'||e.status)throw e;return local(p,body)}}
 // Permintaan sesi dikirim berurutan supaya token terbaru tidak tertimpa yang lama.
 let queue=Promise.resolve();
 function call(p,g,body={}){const run=async()=>{const r=await api(p,{...body,token:g.tk});if(r.token){g.tk=r.token;if(S===g)save('active-session',g)}return r};
@@ -136,7 +146,7 @@ async function resume(){if(resuming||!S)return;if(state==='paused-protected'&&Da
 function record(r){const h=load('history',[]);if(h.some(x=>x.id===r.id))return;save('history',[r,...h].slice(0,100));const st=load('stats',{started:1,done:0,cancelled:0,best:0});
   if(r.status==='cancelled')st.cancelled++;else{st.done++;st.best=Math.max(st.best,r.final);st.sum=(st.sum||0)+r.final}save('stats',st)}
 function end(){try{localStorage.removeItem(K('active-session'))}catch{}S=null}
-function cancel(){record({id:S.id,status:'cancelled',diff:S.diff,date:Date.now()});end();page('cancelled',`<h2>${t("Sesi dibatalkan")}</h2><p>${t("Jeda melewati 90 detik.")}</p>${back()}`,{menu});uiAlert(t('Sesi dibatalkan'),L('Jeda melewati 90 detik. Mulai ronde baru, ya!','Paused for over 90 seconds. Start a new round!','Jeda melebihi 90 saat. Mulakan pusingan baru!'),null,'')}
+function cancel(){record({id:S.id,status:'cancelled',diff:S.diff,date:Date.now()});end();page('cancelled',`<div class="page-head">${back()}<h2>${t("Sesi dibatalkan")}</h2></div><p>${t("Jeda melewati 90 detik.")}</p>`,{menu});uiAlert(t('Sesi dibatalkan'),L('Jeda melewati 90 detik. Mulai ronde baru, ya!','Paused for over 90 seconds. Start a new round!','Jeda melebihi 90 saat. Mulakan pusingan baru!'),null,'')}
 const stars=n=>n>=90?3:n>=70?2:n>=40?1:0;
 async function finish(){if(state!=='playing')return;state='submitting';const g=S;let res;
   try{res=await call('submit',g,{letters:g.letters})}
@@ -144,9 +154,10 @@ async function finish(){if(state!=='playing')return;state='submitting';const g=S
   const{ok,r,used,timeout}=res,rows=res.rows.map(x=>({w:x,mine:x.mine})),again=g.diff;
   state='result';
   record({id:S.id,status:timeout?'timed-out':'completed',diff:again,date:Date.now(),final:r.final,correct:ok,wrong:rows.length-ok,hints:S.hints,used});end();
-  page('result',`<h2>${r.final>=90?L('Luar biasa!','Amazing!','Hebat!'):r.final>=70?L('Bagus!','Great!','Bagus!'):r.final>=40?L('Lumayan!','Not bad!','Boleh tahan!'):L('Terus berlatih!','Keep practising!','Teruskan berlatih!')}</h2><div class="stars" aria-label="${stars(r.final)} dari 3 bintang">${[0,1,2].map(i=>`<span class="${i<stars(r.final)?'on':''}">★</span>`).join('')}</div><h1 id="score">${r.final}</h1><p>${timeout?t('Waktu habis'):t('Selesai')} · ${L('Akurasi','Accuracy','Ketepatan')} ${r.acc.toFixed(0)}% · ${L('Benar','Correct','Betul')} ${ok}, ${L('salah','wrong','salah')} ${rows.length-ok} · ${L('Waktu','Time','Masa')} ${used} ${L('detik','seconds','saat')}</p><p>${L('Akurasi','Accuracy','Ketepatan')} ${(r.acc*.95).toFixed(1)} + ${L('kecepatan','speed','kelajuan')} ${(r.speed*.05).toFixed(1)} − ${L('hint','hints','petunjuk')} ${r.hints*2}</p><ul>`+
-  rows.map((x,i)=>`<li class="${x.mine===x.w.answer?'ok':'no'}" style-i="${i}">${x.mine===x.w.answer?'✓':'✗'} ${x.w.answer} (${L('jawabanmu','yours','jawapan anda')}: ${x.mine})</li>`).join('')+`</ul>${btn('again',t('Play Again'),'p')}${back()}`,{menu,again:()=>{diff=again;durations()}});
-  app.querySelectorAll('li').forEach((li,i)=>{li.style.animationDelay=i*.18+'s';setTimeout(()=>state==='result'&&li.isConnected&&playSfx(li.className==='ok'?'good':'bad'),i*180)});
+  page('result',`<div class="page-head">${back()}<h2>${r.final>=90?L('Luar biasa!','Amazing!','Hebat!'):r.final>=70?L('Bagus!','Great!','Bagus!'):r.final>=40?L('Lumayan!','Not bad!','Boleh tahan!'):L('Terus berlatih!','Keep practising!','Teruskan berlatih!')}</h2></div><div class="stars" aria-label="${stars(r.final)} dari 3 bintang">${[0,1,2].map(i=>`<span class="${i<stars(r.final)?'on':''}">★</span>`).join('')}</div><h1 id="score">${r.final}</h1><p>${timeout?t('Waktu habis'):t('Selesai')} · ${L('Akurasi','Accuracy','Ketepatan')} ${r.acc.toFixed(0)}% · ${L('Benar','Correct','Betul')} ${ok}, ${L('salah','wrong','salah')} ${rows.length-ok} · ${L('Waktu','Time','Masa')} ${used} ${L('detik','seconds','saat')}</p><p>${L('Akurasi','Accuracy','Ketepatan')} ${(r.acc*.95).toFixed(1)} + ${L('kecepatan','speed','kelajuan')} ${(r.speed*.05).toFixed(1)} − ${L('hint','hints','petunjuk')} ${r.hints*2}</p><ul>`+
+  rows.map(x=>{const benar=x.mine===x.w.answer,h=x.w.help||[],huruf=[...x.w.answer].map((c,j)=>h.includes(j)?`<mark>${c}</mark>`:c).join('');
+    return`<li class="${benar?'ok':'no'}${h.length?' help':''}">${benar?'✓':'✗'} ${huruf} (${L('jawabanmu','yours','jawapan anda')}: ${x.mine})<small>${h.length?L(`Dibantu hint: ${h.length} huruf`,`Helped by hint: ${h.length} letter(s)`,`Dibantu petunjuk: ${h.length} huruf`):benar?L('Jawaban sendiri','Solved on your own','Jawapan sendiri'):''}</small></li>`}).join('')+`</ul>${btn('again',t('Play Again'),'p')}`,{menu,again:()=>{diff=again;durations()}});
+  app.querySelectorAll('li').forEach((li,i)=>{li.style.animationDelay=i*.18+'s';setTimeout(()=>state==='result'&&li.isConnected&&playSfx(li.classList.contains('ok')?'good':'bad'),i*180)});
   result(r.final,rows.length*180+200)}
 function result(n,wait){
   const h=$('#score'),card=app.firstElementChild,alive=()=>h.isConnected;
@@ -174,9 +185,10 @@ function settings(){const st=load('stats',{started:0,done:0,cancelled:0,best:0})
 function apply(){Snd.update(set);document.documentElement.dataset.theme=set.theme;save('settings',set)}
 function credits(){page('credits',`<div class="page-head">${back()}<h2>Tebak Kata</h2></div><p>© ${new Date().getFullYear()} Tebak Kata Studio. ${L('Lisensi MIT','MIT License','Lesen MIT')} (<a href="LICENSE">LICENSE</a>). ${L('Tampilan dan suara dibuat dengan kode.','Visuals and sounds are made with code.','Paparan dan bunyi dibuat dengan kod.')}</p>`,{menu})}
 setInterval(()=>{tick();countdown()},250);
-addEventListener('visibilitychange',()=>document.hidden&&pause(true));addEventListener('offline',()=>pause(true));addEventListener('pagehide',()=>pause(true));document.addEventListener('freeze',()=>pause(true));
+addEventListener('visibilitychange',()=>document.hidden&&pause(true));addEventListener('offline',()=>isLocal()||pause(true));addEventListener('pagehide',()=>pause(true));document.addEventListener('freeze',()=>pause(true));
 let pinging=false;setInterval(async()=>{if(state!=='playing'||pinging)return;pinging=true;try{await call('act',S,{a:'ping'})}catch(e){gone(e)?cancel():pause(true)}finally{pinging=false}},5000);
 apply();
 const old=load('active-session',null);
 if(old?.words&&old.tk){S=old;const guard=S.left==null||!!S.at;if(S.left==null){S.at=Date.now();S.left=Math.max(0,S.end-S.at)}
   if(S.at&&Date.now()-S.at>9e4){menu();cancel()}else{const left=S.left;S.end=Date.now()+Math.max(1000,left);game();pause(guard)}}else menu();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
